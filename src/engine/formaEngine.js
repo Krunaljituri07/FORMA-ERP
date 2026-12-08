@@ -1070,6 +1070,37 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
 
   function renderCalendar() {
     const events = state.calEvents;
+    const year = 2026;
+    const month = 11; // December (0-indexed)
+    const startDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const prevMonthDays = new Date(year, month, 0).getDate();
+    const trailingCount = (7 - ((startDay + daysInMonth) % 7)) % 7;
+    const now = new Date();
+    const todayDay = now.getFullYear() === year && now.getMonth() === month ? now.getDate() : null;
+
+    const leadingCells = Array.from({ length: startDay }, (_, i) => {
+      const dayNum = prevMonthDays - startDay + i + 1;
+      return `<div aria-hidden="true" class="h-12 rounded-[8px] border border-[var(--border-glass-subtle)] bg-[var(--bg-subcard)]/40 text-xs tabular-nums text-[var(--text-muted)] opacity-40 flex items-center justify-center"><span>${dayNum}</span></div>`;
+    }).join("");
+
+    const monthCells = Array.from({ length: daysInMonth }, (_, i) => i + 1).map(d => {
+      const hasEv = !!events[d];
+      const active = state.calDay === d;
+      const isToday = todayDay === d;
+      return `
+        <button type="button" data-cal-day="${d}" class="h-12 rounded-[8px] border text-xs tabular-nums flex flex-col items-center justify-center gap-0.5 transition-all ${active ? "border-[var(--accent)] bg-[var(--accent)] text-white font-semibold" : hasEv ? "border-[var(--warning)]/40 bg-[var(--warning-subtle)] text-[var(--text-primary)] font-medium" : "border-[var(--border-glass-subtle)] bg-[var(--bg-subcard)] hover:bg-[var(--bg-glass-hover)]"} ${isToday && !active ? "ring-1 ring-[var(--accent)]/60" : ""}">
+          <span>${d}</span>
+          ${hasEv && !active ? `<span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span>` : ""}
+        </button>
+      `;
+    }).join("");
+
+    const trailingCells = Array.from({ length: trailingCount }, (_, i) => {
+      const dayNum = i + 1;
+      return `<div aria-hidden="true" class="h-12 rounded-[8px] border border-[var(--border-glass-subtle)] bg-[var(--bg-subcard)]/40 text-xs tabular-nums text-[var(--text-muted)] opacity-40 flex items-center justify-center"><span>${dayNum}</span></div>`;
+    }).join("");
+
     return `
       <div class="space-y-4 pb-8 anim-stage">
         <div class="flex flex-wrap items-end justify-between gap-3">
@@ -1080,16 +1111,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
           <div class="lg:col-span-8 glass-surface p-5 space-y-3">
             <div class="grid grid-cols-7 gap-2 text-center section-label">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<span>${d}</span>`).join("")}</div>
             <div class="grid grid-cols-7 gap-2">
-              ${Array.from({ length: 31 }, (_, i) => i + 1).map(d => {
-                const hasEv = !!events[d];
-                const active = state.calDay === d;
-                return `
-                  <button type="button" data-cal-day="${d}" class="h-12 rounded-[8px] border text-xs tabular-nums flex flex-col items-center justify-center gap-0.5 transition-all ${active ? "border-[var(--accent)] bg-[var(--accent)] text-white font-semibold" : hasEv ? "border-[var(--warning)]/40 bg-[var(--warning-subtle)] text-[var(--text-primary)] font-medium" : "border-[var(--border-glass-subtle)] bg-[var(--bg-subcard)] hover:bg-[var(--bg-glass-hover)]"}">
-                    <span>${d}</span>
-                    ${hasEv && !active ? `<span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span>` : ""}
-                  </button>
-                `;
-              }).join("")}
+              ${leadingCells}${monthCells}${trailingCells}
             </div>
           </div>
           <div class="lg:col-span-4 glass-surface p-5 space-y-4">

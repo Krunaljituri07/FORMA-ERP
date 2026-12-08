@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Backdrop } from "./components/Backdrop";
 import { Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/TopBar";
 import { MainStage } from "./components/MainStage";
@@ -25,7 +24,6 @@ export default function App() {
 
   return (
     <>
-      <Backdrop />
       <Sidebar />
 
       {/* Main Column: Single Buttery Scroll Container */}
