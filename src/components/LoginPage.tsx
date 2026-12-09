@@ -6,7 +6,7 @@ interface LoginPageProps {
 }
 
 export function LoginPage({ exiting, onSuccess }: LoginPageProps) {
-  const [email, setEmail] = useState("aarav@bidorbis.io");
+  const [email, setEmail] = useState("Admin@bidorbis.io");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
@@ -69,8 +69,8 @@ export function LoginPage({ exiting, onSuccess }: LoginPageProps) {
   };
 
   const handleFillDemo = () => {
-    setEmail("aarav@bidorbis.io");
-    setPassword("demo");
+    setEmail("Admin@bidorbis.io");
+    setPassword("Admin@123");
     setErrorMsg("");
     setPassError(false);
     setResetNotice("");
@@ -80,7 +80,7 @@ export function LoginPage({ exiting, onSuccess }: LoginPageProps) {
   const handleForgotPassword = () => {
     setErrorMsg("");
     setPassError(false);
-    setResetNotice(`Password reset link sent to ${email.trim() || "aarav@bidorbis.io"} (demo).`);
+    setResetNotice(`Password reset link sent to ${email.trim() || "Admin@bidorbis.io"} (demo).`);
   };
 
   const handleSubmit = (e: FormEvent) => {
@@ -98,8 +98,8 @@ export function LoginPage({ exiting, onSuccess }: LoginPageProps) {
       return;
     }
 
-    if (password.trim() !== "demo") {
-      triggerPasswordShake("Incorrect password. Use demo to sign in.");
+    if (password.trim() !== "Admin@123") {
+      triggerPasswordShake("Incorrect password. Use Admin@123 to sign in.");
       return;
     }
 
@@ -397,8 +397,8 @@ export function LoginPage({ exiting, onSuccess }: LoginPageProps) {
             onClick={handleFillDemo}
             className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors leading-relaxed"
           >
-            Demo: <span className="font-medium text-[var(--text-secondary)]">aarav@bidorbis.io</span> or your email · pass:{" "}
-            <span className="font-semibold text-[var(--accent-text)]">demo</span>
+            Demo: <span className="font-medium text-[var(--text-secondary)]">Admin@bidorbis.io</span> or your email · pass:{" "}
+            <span className="font-semibold text-[var(--accent-text)]">Admin@123</span>
           </button>
           <div className="text-[10.5px] text-[var(--text-muted)] opacity-80">{todayLabel}</div>
         </div>

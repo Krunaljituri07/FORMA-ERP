@@ -1749,7 +1749,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
   function renderSettings() {
     const prof = state.profile || {
       name: "Aarav Mehta",
-      email: "aarav@bidorbis.io",
+      email: "Admin@bidorbis.io",
       title: "Super Admin",
       department: "Executive Operations"
     };
