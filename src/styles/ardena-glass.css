@@ -1,69 +1,76 @@
-/* Forma ERP — Ardena Glass Design System Stylesheet */
+/* BidOrbis — Ardena Glass Design System Stylesheet */
 
 @layer base {
   :root,
   [data-theme="dark"] {
-    --accent: #F05A37;
-    --accent-hover: #D94827;
-    --accent-text: #FF7857;
-    --accent-subtle: rgba(240, 90, 55, 0.16);
-    --accent-border: rgba(240, 90, 55, 0.38);
+    --accent: #3B4FE4;
+    --accent-hover: #4C60F0;
+    --accent-text: #8FA0FF;
+    --accent-subtle: rgba(59, 79, 228, 0.16);
+    --accent-border: rgba(143, 160, 255, 0.28);
+    --logo-color: #FFFFFF;
+    --brand-gold: #E9E221;
     --success: #2EA043;
-    --success-subtle: rgba(46, 160, 67, 0.16);
-    --warning: #D29922;
-    --warning-subtle: rgba(210, 153, 34, 0.16);
-    --danger: #CF222E;
-    --danger-subtle: rgba(207, 34, 46, 0.16);
-    --info: #58A6FF;
-    --info-subtle: rgba(88, 166, 255, 0.16);
+    --success-subtle: rgba(46, 160, 67, 0.15);
+    --warning: #FF930F;
+    --warning-subtle: rgba(255, 147, 15, 0.15);
+    --danger: #E5484D;
+    --danger-subtle: rgba(229, 72, 77, 0.16);
+    --info: #8FA0FF;
+    --info-subtle: rgba(143, 160, 255, 0.15);
 
-    --bg-canvas: #0B0E14;
-    --bg-glass: rgba(18, 22, 28, 0.82);
-    --bg-card: rgba(20, 25, 33, 0.82);
-    --bg-glass-hover: rgba(34, 40, 50, 0.88);
-    --bg-elevated: rgba(22, 27, 35, 0.94);
-    --bg-subcard: rgba(255, 255, 255, 0.04);
-    --border-glass: rgba(255, 255, 255, 0.10);
-    --border-glass-subtle: rgba(255, 255, 255, 0.055);
-    --text-primary: #F0F6FC;
-    --text-secondary: #C9D1D9;
-    --text-muted: #8B949E;
-    --blur-chrome: 16px;
-    --saturate-glass: 150%;
-    --shadow-glass: 0 8px 28px rgba(0, 0, 0, 0.32);
-    --shadow-dropdown: 0 16px 48px rgba(0, 0, 0, 0.52);
+    --bg-canvas: #0B0D14;
+    --bg-glass: #11141D;
+    --bg-card: #141824;
+    --bg-glass-hover: #1B2030;
+    --bg-elevated: #171B28;
+    --bg-subcard: rgba(255, 255, 255, 0.035);
+    --border-glass: rgba(255, 255, 255, 0.085);
+    --border-glass-subtle: rgba(255, 255, 255, 0.05);
+    --text-primary: #F3F5F9;
+    --text-secondary: #B8C0D0;
+    --text-muted: #7C8599;
+    --blur-chrome: 14px;
+    --saturate-glass: 120%;
+    --shadow-glass: 0 4px 20px rgba(0, 0, 0, 0.28);
+    --shadow-dropdown: 0 16px 40px rgba(0, 0, 0, 0.52);
     --radius-card: 20px;
     --radius-sub: 14px;
     --radius-pill: 9999px;
     --sidebar-width: 256px;
     --density-padding-card: 18px;
     --density-padding-sub: 12px;
-    --shimmer-base: rgba(255, 255, 255, 0.05);
-    --shimmer-hi: rgba(255, 255, 255, 0.12);
+    --shimmer-base: rgba(255, 255, 255, 0.04);
+    --shimmer-hi: rgba(255, 255, 255, 0.09);
   }
 
   [data-theme="light"] {
-    --accent: #E04B28;
-    --accent-hover: #C73E1E;
-    --accent-text: #C73E1E;
-    --bg-canvas: #F1F3F6;
-    --bg-glass: rgba(255, 255, 255, 0.90);
-    --bg-card: rgba(255, 255, 255, 0.92);
-    --bg-glass-hover: rgba(255, 255, 255, 0.94);
-    --bg-elevated: rgba(255, 255, 255, 0.96);
-    --bg-subcard: rgba(15, 23, 42, 0.032);
-    --border-glass: rgba(15, 23, 42, 0.08);
-    --border-glass-subtle: rgba(15, 23, 42, 0.045);
-    --text-primary: #1F2328;
-    --text-secondary: #424A53;
-    --text-muted: #6E7781;
+    --accent: #2020A7;
+    --accent-hover: #171785;
+    --accent-text: #2020A7;
+    --accent-subtle: rgba(32, 32, 167, 0.11);
+    --accent-border: rgba(32, 32, 167, 0.28);
+    --logo-color: #0E0E44;
+    --bg-canvas: #ECF1FD;
+    --bg-glass: rgba(236, 241, 253, 0.78);
+    --bg-card: rgba(255, 255, 255, 0.78);
+    --bg-glass-hover: rgba(236, 241, 253, 0.95);
+    --bg-elevated: rgba(248, 250, 255, 0.97);
+    --bg-subcard: rgba(14, 14, 68, 0.038);
+    --border-glass: rgba(14, 14, 68, 0.10);
+    --border-glass-subtle: rgba(14, 14, 68, 0.055);
+    --text-primary: #0E0E44;
+    --text-secondary: #2B2F66;
+    --text-muted: #5A608C;
     --saturate-glass: 135%;
-    --shadow-glass: 0 6px 24px rgba(31, 35, 40, 0.07);
-    --shadow-dropdown: 0 16px 44px rgba(31, 35, 40, 0.15);
-    --info: #0969DA;
-    --info-subtle: rgba(9, 105, 218, 0.12);
-    --shimmer-base: rgba(15, 23, 42, 0.05);
-    --shimmer-hi: rgba(15, 23, 42, 0.11);
+    --shadow-glass: 0 6px 24px rgba(14, 14, 68, 0.08);
+    --shadow-dropdown: 0 16px 44px rgba(14, 14, 68, 0.16);
+    --warning: #D97706;
+    --warning-subtle: rgba(255, 147, 15, 0.14);
+    --info: #2020A7;
+    --info-subtle: rgba(32, 32, 167, 0.12);
+    --shimmer-base: rgba(14, 14, 68, 0.05);
+    --shimmer-hi: rgba(14, 14, 68, 0.11);
   }
 
   [data-density="compact"] {
@@ -91,12 +98,11 @@
   html {
     font-size: 17.5px;
   }
-  html, body, #root {
+  html, body {
     height: 100dvh;
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background: var(--bg-canvas);
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
@@ -132,7 +138,7 @@
     left: 0;
     border-radius: 9999px;
     background: var(--accent);
-    box-shadow: 0 2px 10px rgba(240, 90, 55, 0.35);
+    box-shadow: 0 2px 10px rgba(59, 79, 228, 0.30);
     transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
     z-index: 0;
@@ -165,7 +171,7 @@
     height: 40px;
     border-radius: 14px;
     background: var(--accent);
-    box-shadow: 0 6px 18px rgba(240, 90, 55, 0.30);
+    box-shadow: 0 6px 18px rgba(59, 79, 228, 0.28);
     pointer-events: none;
     z-index: 0;
     will-change: transform;
@@ -181,6 +187,17 @@
     will-change: transform;
   }
 
+  /* Clean solid/minimal theme backdrop (no background image) */
+  .ardena-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--bg-canvas);
+    transition: background-color 220ms ease;
+  }
+
   /* Zero-jank frosted chrome */
   .glass-chrome {
     background: var(--bg-elevated);
@@ -190,27 +207,27 @@
 
   /* Ultra-clear blurry frosted glass pills for floating Ardena top bar */
   .topbar-pill {
-    background: rgba(255, 255, 255, 0.08);
+    background: #141824;
     backdrop-filter: blur(22px) saturate(180%);
     -webkit-backdrop-filter: blur(22px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.09);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     transition: background-color 180ms ease, border-color 180ms ease, transform 150ms ease;
   }
   .topbar-pill:hover {
-    background: rgba(255, 255, 255, 0.13);
+    background: #1B2030;
     border-color: rgba(255, 255, 255, 0.26);
   }
   [data-theme="light"] .topbar-pill {
-    background: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.48);
     backdrop-filter: blur(22px) saturate(160%);
     -webkit-backdrop-filter: blur(22px) saturate(160%);
-    border: 1px solid rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.72);
     box-shadow: 0 4px 18px rgba(31, 35, 40, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   }
   [data-theme="light"] .topbar-pill:hover {
-    background: #FFFFFF;
-    border-color: rgba(15, 23, 42, 0.14);
+    background: rgba(255, 255, 255, 0.68);
+    border-color: rgba(255, 255, 255, 0.90);
   }
 
   /* Kanban Drag & Drop + Faded Drop Preview Ghost */
@@ -263,7 +280,7 @@
 
   /* Transparent blurry frosted glass Command Palette */
   .cmd-glass {
-    background: rgba(16, 20, 28, 0.42);
+    background: rgba(17, 20, 29, 0.94);
     backdrop-filter: blur(28px) saturate(185%);
     -webkit-backdrop-filter: blur(28px) saturate(185%);
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -271,7 +288,7 @@
     border-radius: 22px;
   }
   [data-theme="light"] .cmd-glass {
-    background: rgba(255, 255, 255, 0.46);
+    background: rgba(236, 241, 253, 0.64);
     border: 1px solid rgba(255, 255, 255, 0.78);
     box-shadow: 0 24px 56px rgba(31, 35, 40, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.90);
   }
@@ -316,7 +333,7 @@
   input:not(#cmdInput):focus-visible, select:focus-visible, textarea:focus-visible {
     outline: none;
     border-color: var(--accent) !important;
-    box-shadow: 0 0 0 4px rgba(240, 90, 55, 0.20) !important;
+    box-shadow: 0 0 0 4px rgba(59, 79, 228, 0.22) !important;
   }
   #cmdInput:focus, #cmdInput:focus-visible {
     outline: none !important;
@@ -489,4 +506,256 @@
 @keyframes toastUp {
   from { opacity: 0; transform: translateY(14px) scale(0.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* BidOrbis Login Page & Buttery Cross-Dissolve Workspace Entrance */
+.login-overlay {
+  background: var(--bg-canvas);
+  transition: opacity 640ms cubic-bezier(0.16, 1, 0.3, 1), visibility 640ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+}
+.login-overlay-enter {
+  opacity: 1;
+  visibility: visible;
+}
+.login-overlay-exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.login-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(620px circle at 50% 34%, rgba(59, 79, 228, 0.14), transparent 68%),
+    radial-gradient(480px circle at 22% 78%, rgba(143, 160, 255, 0.08), transparent 65%);
+}
+[data-theme="light"] .login-ambient {
+  background:
+    radial-gradient(640px circle at 50% 34%, rgba(32, 32, 167, 0.10), transparent 68%),
+    radial-gradient(480px circle at 80% 75%, rgba(59, 79, 228, 0.07), transparent 65%);
+}
+
+.login-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(24px) saturate(var(--saturate-glass));
+  -webkit-backdrop-filter: blur(24px) saturate(var(--saturate-glass));
+  will-change: transform, opacity, filter;
+}
+[data-theme="light"] .login-card {
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 24px 60px rgba(14, 14, 68, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.login-card-enter {
+  animation: loginCardIn 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.login-card-exit {
+  animation: loginCardOut 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-stagger-1 { animation: loginItemIn 460ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both; }
+.login-stagger-2 { animation: loginItemIn 480ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both; }
+.login-stagger-3 { animation: loginItemIn 520ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both; }
+.login-stagger-4 { animation: loginItemIn 520ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
+
+.login-input {
+  background: var(--bg-subcard);
+  border: 1px solid var(--border-glass);
+}
+.login-input:hover {
+  border-color: var(--accent-border);
+}
+[data-theme="light"] .login-input {
+  background: rgba(248, 250, 255, 0.92);
+  border-color: rgba(14, 14, 68, 0.14);
+}
+.login-input-error {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 3px var(--danger-subtle) !important;
+}
+
+/* Tactile Press-In Animation on Login Button Hover & Active */
+.login-submit-btn {
+  box-shadow: 0 8px 22px rgba(32, 32, 167, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 180ms ease;
+  will-change: transform, box-shadow;
+}
+.login-submit-btn:hover:not(:disabled) {
+  transform: translateY(1.5px) scale(0.985);
+  box-shadow: 0 3px 10px rgba(32, 32, 167, 0.22), inset 0 1.5px 3px rgba(0, 0, 0, 0.16);
+}
+.login-submit-btn:active:not(:disabled) {
+  transform: translateY(2.5px) scale(0.972);
+  box-shadow: 0 1px 5px rgba(32, 32, 167, 0.18), inset 0 2px 4px rgba(0, 0, 0, 0.22);
+}
+
+.login-spinner {
+  animation: loginSpin 720ms linear infinite;
+}
+
+.login-shake {
+  animation: loginShake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Choreographed Whole-Page, Sidebar, TopBar, Cards & Graphs Entrance */
+.app-shell-wrap.app-shell-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.986);
+}
+.app-shell-wrap.app-shell-hidden #desktopSidebar {
+  opacity: 0;
+  transform: translateX(-26px);
+}
+.app-shell-wrap.app-shell-hidden .app-shell-main > header {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+.app-shell-wrap.app-shell-hidden #mainStage {
+  opacity: 0;
+}
+
+.app-shell-wrap.app-shell-entering,
+.app-shell-wrap.app-shell-ready {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 640ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.app-shell-wrap.app-shell-entering #desktopSidebar,
+.app-shell-wrap.app-shell-ready #desktopSidebar {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 660ms cubic-bezier(0.16, 1, 0.3, 1) 50ms,
+              transform 720ms cubic-bezier(0.16, 1, 0.3, 1) 50ms,
+              width 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-shell-wrap.app-shell-entering .app-shell-main > header,
+.app-shell-wrap.app-shell-ready .app-shell-main > header {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 620ms cubic-bezier(0.16, 1, 0.3, 1) 90ms,
+              transform 680ms cubic-bezier(0.16, 1, 0.3, 1) 90ms;
+}
+.app-shell-wrap.app-shell-entering #mainStage,
+.app-shell-wrap.app-shell-ready #mainStage {
+  opacity: 1;
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1) 90ms;
+}
+
+#desktopSidebar.sidebar-reveal-active .sidebar-cascade-item {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: sidebarItemIn 560ms cubic-bezier(0.16, 1, 0.3, 1) var(--side-delay, 0ms) both;
+}
+
+.app-shell-main > header.topbar-reveal-active .topbar-cascade-item {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: topbarItemIn 560ms cubic-bezier(0.16, 1, 0.3, 1) var(--top-delay, 0ms) both;
+}
+
+#stageContent.dash-preparing {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+#stageContent.dash-reveal-active .anim-stage {
+  animation: none !important;
+}
+#stageContent.dash-reveal-active .dash-cascade-item {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: dashComponentIn 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--cascade-delay, 0ms) both;
+}
+
+@keyframes sidebarItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes topbarItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dashComponentIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.976);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loginBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes loginCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loginCardOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-14px) scale(1.028);
+    filter: blur(10px);
+  }
+}
+
+@keyframes loginItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loginSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loginShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
 }

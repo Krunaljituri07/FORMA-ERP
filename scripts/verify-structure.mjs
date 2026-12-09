@@ -16,6 +16,8 @@ const required = [
   "src/types/erp.ts",
   "src/data/initialData.ts",
   "src/engine/formaEngine.js",
+  "src/assets/bidorbis-logo.svg",
+  "src/assets/bidorbis-mark.svg",
 ];
 
 const missing = required.filter((rel) => !fs.existsSync(path.join(root, rel)));

@@ -28,7 +28,7 @@ export function TopBar() {
 
             {/* Theme Toggle Clear Glass Circle RIGHT BESIDE Notification Bell */}
             <button type="button" id="topThemeBtn" title="Switch theme (Dark / Light)" aria-label="Toggle color theme" className="topbar-pill w-10 h-10 rounded-full flex items-center justify-center text-[var(--text-primary)] active:scale-95 shrink-0">
-              <i id="topThemeIcon" data-lucide="moon" className="w-4 h-4"></i>
+              <i id="topThemeIcon" data-lucide="sun" className="w-4 h-4"></i>
             </button>
 
             {/* Notification Bell Clear Glass Circle */}
@@ -45,7 +45,7 @@ export function TopBar() {
 
             {/* Coral + New Pill CTA */}
             <div className="relative shrink-0">
-              <button type="button" id="newBtn" className="h-10 px-4 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-[0_6px_18px_rgba(240,90,55,0.34)]">
+              <button type="button" id="newBtn" className="h-10 px-4 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-[0_4px_14px_rgba(59,79,228,0.28)]">
                 <svg id="newBtnPlusSvg" className="anim-plus w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <line className="plus-line1" x1="12" y1="19" x2="12" y2="5"></line>
                   <line className="plus-line2" x1="5" y1="12" x2="19" y2="12"></line>
@@ -68,7 +68,7 @@ export function TopBar() {
             </div>
 
             {/* Circular Warm-Tinted Avatar Pill */}
-            <button type="button" id="topAvatarBtn" title="Settings" className="w-10 h-10 rounded-full border border-[var(--border-glass)] bg-[#F5D9B0] text-[#1F2328] hover:ring-2 hover:ring-[var(--accent)] text-xs font-semibold flex items-center justify-center transition-all shrink-0 shadow-sm">AM</button>
+            <button type="button" id="topAvatarBtn" title="Settings" className="w-10 h-10 rounded-full border border-[var(--border-glass)] bg-[#C8C8FF] text-[#0E0E44] hover:ring-2 hover:ring-[var(--accent)] text-xs font-semibold flex items-center justify-center transition-all shrink-0 shadow-sm">AM</button>
           </div>
         </header>
   );

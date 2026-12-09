@@ -55,7 +55,7 @@ export const NAV_GROUPS: NavGroup[] = [
   },
   {
     id: "admin", label: "Admin", icon: "shield-check",
-    items: [{ id: "settings", label: "Appearance & Settings", icon: "settings", module: "admin" }]
+    items: [{ id: "settings", label: "Profile & Settings", icon: "user-cog", module: "admin" }]
   }
 ];
 
@@ -67,27 +67,41 @@ export const ROLES: RoleConfig[] = [
 ];
 
 export function createInitialState(): ErpState {
+  const now = new Date();
+  const initYear = now.getFullYear();
+  const initMonth = now.getMonth();
+  const initDay = now.getDate();
+  const pad2 = (n: number) => String(n).padStart(2, "0");
+  const calKey = (y: number, m: number, d: number) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
   return {
   route: "dashboard",
   loadingRoute: false,
-  themeMode: (() => { try { const t = localStorage.getItem("forma_ardena_theme"); return t === "light" ? "light" : "dark"; } catch { return "dark"; } })(),
+  themeMode: (() => { try { const t = localStorage.getItem("forma_ardena_theme"); return t === "dark" ? "dark" : "light"; } catch { return "light"; } })(),
   density: (() => { try { const d = localStorage.getItem("forma_ardena_density"); return d === "compact" ? "compact" : "roomy"; } catch { return "roomy"; } })(),
   narrow: false,
   roleId: "admin",
   roleMenuOpen: false,
+  profile: {
+    name: "Aarav Mehta",
+    email: "aarav@bidorbis.io",
+    title: "Super Admin",
+    department: "Executive Operations"
+  },
   range: "YTD",
   invSearch: "",
   invStatus: "All",
   leadSearch: "",
   targetMargin: 28,
   openAcc: 0,
-  calDay: 7,
+  calYear: initYear,
+  calMonth: initMonth,
+  calDay: initDay,
   calEvents: {
-    4: "Invoice Batch Close · Finance",
-    7: "Q4 Ops Review · 14:00",
-    12: "Meridian Site Audit · Ahmedabad",
-    18: "Monthly Payroll Run",
-    24: "Inventory Cycle Count"
+    [calKey(initYear, initMonth, 4)]: "Invoice Batch Close · Finance",
+    [calKey(initYear, initMonth, 7)]: "Q4 Ops Review · 14:00",
+    [calKey(initYear, initMonth, 12)]: "Meridian Site Audit · Ahmedabad",
+    [calKey(initYear, initMonth, 18)]: "Monthly Payroll Run",
+    [calKey(initYear, initMonth, 24)]: "Inventory Cycle Count"
   },
   custTierFilter: "All",
   heatmapCell: { row: 0, col: 10 },
@@ -104,21 +118,21 @@ export function createInitialState(): ErpState {
       { user: "Diya Kapoor", time: "Today · 10:05 AM", text: "Confirmed vendor can dispatch 20 units within 48 hours of PO release.", self: false }
     ],
     "sales-deals": [
-      { user: "Rohan Shah", time: "Today · 10:22 AM", text: "Kestrel Warehouse IoT proposal ($92k) is ready for final pricing sign-off.", self: false }
+      { user: "Rohan Shah", time: "Today · 10:22 AM", text: "Kestrel Warehouse IoT proposal (₹92k) is ready for final pricing sign-off.", self: false }
     ],
     "finance-ar": [
-      { user: "Kabir Malhotra", time: "Today · 11:02 AM", text: "Reminder sent to Kestrel Manufacturing for INV-2026-0412 ($34,200).", self: false }
+      { user: "Kabir Malhotra", time: "Today · 11:02 AM", text: "Reminder sent to Kestrel Manufacturing for INV-2026-0412 (₹34,200).", self: false }
     ]
   },
   auditFeed: [
     { time: "10m ago", actor: "Priya Nair", action: "Advanced Meridian Multi-Site ERP to Negotiation", tone: "accent" },
-    { time: "42m ago", actor: "Aarav Mehta", action: "Approved Mumbai Hub Forklift Lease ($11,200)", tone: "success" },
+    { time: "42m ago", actor: "Aarav Mehta", action: "Approved Mumbai Hub Forklift Lease (₹11,200)", tone: "success" },
     { time: "2h ago", actor: "System", action: "Flagged SKU-101 below reorder point (4 / 12)", tone: "warning" },
-    { time: "5h ago", actor: "Kabir Malhotra", action: "Reconciled payment $89,400 from Vertex BioLabs", tone: "success" }
+    { time: "5h ago", actor: "Kabir Malhotra", action: "Reconciled payment ₹89,400 from Vertex BioLabs", tone: "success" }
   ],
   notifications: [
-    { id: "n1", title: "Invoice INV-2026-0412 overdue", desc: "Kestrel Manufacturing · $34,200 past Net-30", time: "14m ago", read: false, route: "invoices" },
-    { id: "n2", title: "PO-8841 awaits approval", desc: "Procurement request from Priya Nair ($18,500)", time: "1h ago", read: false, route: "approvals" },
+    { id: "n1", title: "Invoice INV-2026-0412 overdue", desc: "Kestrel Manufacturing · ₹34,200 past Net-30", time: "14m ago", read: false, route: "invoices" },
+    { id: "n2", title: "PO-8841 awaits approval", desc: "Procurement request from Priya Nair (₹18,500)", time: "1h ago", read: false, route: "approvals" },
     { id: "n3", title: "Low stock: Industrial PLC Unit", desc: "Ahmedabad Hub has 4 units (reorder point: 12)", time: "3h ago", read: false, route: "inventory" }
   ],
   leads: [

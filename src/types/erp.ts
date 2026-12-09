@@ -146,6 +146,13 @@ export interface ApprovalItem {
   status: string;
 }
 
+export interface UserProfile {
+  name: string;
+  email: string;
+  title: string;
+  department: string;
+}
+
 export interface ErpState {
   route: RouteId;
   loadingRoute: boolean;
@@ -154,14 +161,17 @@ export interface ErpState {
   narrow: boolean;
   roleId: string;
   roleMenuOpen: boolean;
+  profile: UserProfile;
   range: string;
   invSearch: string;
   invStatus: string;
   leadSearch: string;
   targetMargin: number;
   openAcc: number;
+  calYear: number;
+  calMonth: number;
   calDay: number;
-  calEvents: Record<number, string>;
+  calEvents: Record<string, string>;
   custTierFilter: string;
   heatmapCell: { row: number; col: number };
   calcAov: number;

@@ -10,7 +10,7 @@ if (typeof window !== "undefined") {
 }
 
 /**
- * Mounts the interactive Forma ERP Ardena Glass runtime onto the React shell.
+ * Mounts the interactive BidOrbis Ardena Glass runtime onto the React shell.
  * Returns a cleanup callback so React 18 StrictMode remounts cleanly.
  */
 export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialState }) {
@@ -20,6 +20,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
 
   let charts = [];
   let navTimer = null;
+  let loginChartEntrance = false;
 
   function clearCharts() {
     charts.forEach(c => { try { c.destroy(); } catch {} });
@@ -29,7 +30,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
   function esc(s) {
     return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
-  function fmtMoney(n) { return "$" + Math.round(n).toLocaleString(); }
+  function fmtMoney(n) { const v = Math.round(n); return (v < 0 ? "-₹" : "₹") + Math.abs(v).toLocaleString("en-IN"); }
 
   function showToast(msg, tone = "success") {
     const host = document.getElementById("toastHost");
@@ -269,9 +270,11 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
       <div class="h-full ${isMobile ? "" : "p-3 pr-0"}">
         <div class="flex flex-col h-full sidebar-glass ${isMobile ? "rounded-none border-y-0 border-l-0" : "rounded-[22px]"} overflow-hidden">
           <div class="${narrow ? "px-2 pt-3 pb-2 flex flex-col items-center gap-2.5" : "px-4 pt-4 pb-3 flex items-center justify-between gap-2"} shrink-0">
-            <button type="button" data-go="dashboard" class="flex items-center gap-2.5 min-w-0 text-left">
-              <span class="w-9 h-9 rounded-[12px] bg-[var(--accent)] text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">F</span>
-              ${!narrow ? `<div class="min-w-0"><div class="text-[15px] font-semibold tracking-tight leading-tight truncate">Forma ERP</div><div class="text-[11px] text-[var(--text-muted)] truncate">Enterprise Operations</div></div>` : ""}
+            <button type="button" data-go="dashboard" aria-label="BidOrbis Dashboard" class="flex items-center gap-2.5 min-w-0 text-left">
+              ${narrow
+                ? `<span class="w-9 h-9 rounded-[12px] bg-[var(--accent)] text-white flex items-center justify-center shrink-0 shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="516 442 140 124" fill="currentColor" class="w-5 h-5 text-white block" role="img" aria-label="BidOrbis"><path d="M 618.960938 448.320312 C 629.945312 448.320312 637.761719 450.507812 642.398438 454.878906 C 647.039062 459.253906 649.359375 465.867188 649.359375 474.71875 L 649.359375 482.402344 C 649.359375 491.359375 645.945312 498.136719 639.121094 502.71875 C 646.480469 506.988281 650.160156 513.867188 650.160156 523.359375 L 650.160156 532.640625 C 650.160156 536.910156 649.679688 540.75 648.71875 544.160156 C 647.761719 547.574219 646.1875 550.480469 644 552.878906 C 641.8125 555.28125 638.90625 557.121094 635.28125 558.402344 C 631.652344 559.679688 627.171875 560.320312 621.839844 560.320312 L 526.800781 560.320312 C 523.601562 560.320312 522 558.71875 522 555.519531 L 522 453.121094 C 522 449.921875 523.601562 448.320312 526.800781 448.320312 Z M 546.480469 494.878906 L 612.078125 494.878906 C 617.414062 494.878906 621.039062 494.082031 622.960938 492.480469 C 624.882812 490.878906 625.839844 488.535156 625.839844 485.441406 L 625.839844 480 C 625.839844 476.695312 624.90625 474.265625 623.039062 472.71875 C 621.171875 471.175781 618.160156 470.402344 614 470.402344 L 548.558594 470.402344 C 547.171875 470.402344 546.480469 471.09375 546.480469 472.480469 Z M 546.480469 512.320312 L 546.480469 536.160156 C 546.480469 537.546875 547.171875 538.242188 548.558594 538.242188 L 614.160156 538.242188 C 618.425781 538.242188 621.464844 537.46875 623.28125 535.921875 C 625.09375 534.375 626 531.894531 626 528.480469 L 626 522.402344 C 626 519.09375 625.011719 516.589844 623.039062 514.878906 C 621.066406 513.175781 617.414062 512.320312 612.078125 512.320312 Z M 546.480469 512.320312 "/></svg></span>`
+                : `<div class="min-w-0 flex flex-col gap-1">${`<svg xmlns="http://www.w3.org/2000/svg" viewBox="520 438 880 125" fill="currentColor" class="h-[20px] w-auto max-w-[144px] text-[var(--logo-color)] block shrink-0" role="img" aria-label="BidOrbis"><path d="M 618.960938 448.320312 C 629.945312 448.320312 637.761719 450.507812 642.398438 454.878906 C 647.039062 459.253906 649.359375 465.867188 649.359375 474.71875 L 649.359375 482.402344 C 649.359375 491.359375 645.945312 498.136719 639.121094 502.71875 C 646.480469 506.988281 650.160156 513.867188 650.160156 523.359375 L 650.160156 532.640625 C 650.160156 536.910156 649.679688 540.75 648.71875 544.160156 C 647.761719 547.574219 646.1875 550.480469 644 552.878906 C 641.8125 555.28125 638.90625 557.121094 635.28125 558.402344 C 631.652344 559.679688 627.171875 560.320312 621.839844 560.320312 L 526.800781 560.320312 C 523.601562 560.320312 522 558.71875 522 555.519531 L 522 453.121094 C 522 449.921875 523.601562 448.320312 526.800781 448.320312 Z M 546.480469 494.878906 L 612.078125 494.878906 C 617.414062 494.878906 621.039062 494.082031 622.960938 492.480469 C 624.882812 490.878906 625.839844 488.535156 625.839844 485.441406 L 625.839844 480 C 625.839844 476.695312 624.90625 474.265625 623.039062 472.71875 C 621.171875 471.175781 618.160156 470.402344 614 470.402344 L 548.558594 470.402344 C 547.171875 470.402344 546.480469 471.09375 546.480469 472.480469 Z M 546.480469 512.320312 L 546.480469 536.160156 C 546.480469 537.546875 547.171875 538.242188 548.558594 538.242188 L 614.160156 538.242188 C 618.425781 538.242188 621.464844 537.46875 623.28125 535.921875 C 625.09375 534.375 626 531.894531 626 528.480469 L 626 522.402344 C 626 519.09375 625.011719 516.589844 623.039062 514.878906 C 621.066406 513.175781 617.414062 512.320312 612.078125 512.320312 Z M 546.480469 512.320312 "/><path d="M 687.917969 440 C 690.265625 440 691.4375 441.175781 691.4375 443.519531 L 691.4375 458.71875 C 691.4375 461.175781 690.265625 462.402344 687.917969 462.402344 L 672.238281 462.402344 C 669.78125 462.402344 668.558594 461.175781 668.558594 458.71875 L 668.558594 443.519531 C 668.558594 441.175781 669.78125 440 672.238281 440 Z M 687.917969 472.480469 C 690.265625 472.480469 691.4375 473.707031 691.4375 476.160156 L 691.4375 556.800781 C 691.4375 559.148438 690.265625 560.320312 687.917969 560.320312 L 672.238281 560.320312 C 669.890625 560.320312 668.71875 559.148438 668.71875 556.800781 L 668.71875 476.160156 C 668.71875 473.707031 669.890625 472.480469 672.238281 472.480469 Z M 687.917969 472.480469 "/><path d="M 808.558594 472.480469 L 808.558594 443.839844 C 808.558594 441.496094 809.730469 440.320312 812.078125 440.320312 L 827.757812 440.320312 C 830.101562 440.320312 831.277344 441.496094 831.277344 443.839844 L 831.277344 528 C 831.277344 533.761719 830.636719 538.695312 829.355469 542.800781 C 828.078125 546.910156 825.972656 550.265625 823.039062 552.878906 C 820.101562 555.496094 816.183594 557.386719 811.277344 558.558594 C 806.371094 559.734375 800.34375 560.320312 793.195312 560.320312 L 748.398438 560.320312 C 741.144531 560.320312 735.089844 559.734375 730.238281 558.558594 C 725.382812 557.386719 721.488281 555.496094 718.558594 552.878906 C 715.621094 550.265625 713.519531 546.910156 712.238281 542.800781 C 710.957031 538.695312 710.316406 533.761719 710.316406 528 L 710.316406 504.960938 C 710.316406 499.199219 710.957031 494.265625 712.238281 490.160156 C 713.519531 486.054688 715.621094 482.695312 718.558594 480.082031 C 721.488281 477.46875 725.382812 475.546875 730.238281 474.320312 C 735.089844 473.097656 741.144531 472.480469 748.398438 472.480469 Z M 790.957031 541.121094 C 794.476562 541.121094 797.355469 540.828125 799.597656 540.242188 C 801.839844 539.65625 803.621094 538.695312 804.957031 537.359375 C 806.289062 536.027344 807.222656 534.242188 807.757812 532 C 808.289062 529.761719 808.558594 526.933594 808.558594 523.519531 L 808.558594 491.679688 L 750.636719 491.679688 C 747.222656 491.679688 744.398438 491.976562 742.15625 492.558594 C 739.917969 493.148438 738.128906 494.105469 736.796875 495.441406 C 735.464844 496.777344 734.53125 498.589844 733.996094 500.878906 C 733.464844 503.175781 733.195312 505.976562 733.195312 509.28125 L 733.195312 523.519531 C 733.195312 526.933594 733.464844 529.761719 733.996094 532 C 734.53125 534.242188 735.464844 536.027344 736.796875 537.359375 C 738.128906 538.695312 739.917969 539.65625 742.15625 540.242188 C 744.398438 540.828125 747.222656 541.121094 750.636719 541.121094 Z M 790.957031 541.121094 "/><path d="M 944.554688 448.320312 C 952.660156 448.320312 959.566406 449.09375 965.273438 450.640625 C 970.980469 452.1875 975.621094 454.640625 979.195312 458 C 982.769531 461.359375 985.355469 465.707031 986.953125 471.039062 C 988.554688 476.375 989.355469 482.878906 989.355469 490.558594 L 989.355469 518.082031 C 989.355469 525.761719 988.554688 532.296875 986.953125 537.679688 C 985.355469 543.066406 982.769531 547.441406 979.195312 550.800781 C 975.621094 554.160156 970.980469 556.589844 965.273438 558.082031 C 959.566406 559.574219 952.660156 560.320312 944.554688 560.320312 L 895.113281 560.320312 C 887.007812 560.320312 880.128906 559.574219 874.476562 558.082031 C 868.820312 556.589844 864.207031 554.160156 860.636719 550.800781 C 857.0625 547.441406 854.445312 543.066406 852.796875 537.679688 C 851.140625 532.296875 850.316406 525.761719 850.316406 518.082031 L 850.316406 490.558594 C 850.316406 482.878906 851.140625 476.375 852.796875 471.039062 C 854.445312 465.707031 857.0625 461.359375 860.636719 458 C 864.207031 454.640625 868.820312 452.1875 874.476562 450.640625 C 880.128906 449.09375 887.007812 448.320312 895.113281 448.320312 Z M 874.796875 516.320312 C 874.796875 520.480469 875.140625 523.976562 875.835938 526.800781 C 876.527344 529.628906 877.675781 531.867188 879.273438 533.519531 C 880.875 535.175781 883.035156 536.347656 885.753906 537.039062 C 888.476562 537.734375 891.914062 538.082031 896.074219 538.082031 L 943.59375 538.082031 C 947.753906 538.082031 951.195312 537.734375 953.914062 537.039062 C 956.636719 536.347656 958.796875 535.175781 960.394531 533.519531 C 961.996094 531.867188 963.140625 529.628906 963.835938 526.800781 C 964.527344 523.976562 964.875 520.480469 964.875 516.320312 L 964.875 492.320312 C 964.875 488.160156 964.527344 484.667969 963.835938 481.839844 C 963.140625 479.015625 961.996094 476.777344 960.394531 475.121094 C 958.796875 473.46875 956.636719 472.296875 953.914062 471.601562 C 951.195312 470.910156 947.753906 470.558594 943.59375 470.558594 L 896.074219 470.558594 C 891.914062 470.558594 888.476562 470.910156 885.753906 471.601562 C 883.035156 472.296875 880.875 473.46875 879.273438 475.121094 C 877.675781 476.777344 876.527344 479.015625 875.835938 481.839844 C 875.140625 484.667969 874.796875 488.160156 874.796875 492.320312 Z M 874.796875 516.320312 "/><path d="M 1091.113281 472.480469 C 1093.03125 472.480469 1093.992188 473.441406 1093.992188 475.359375 L 1093.992188 488.800781 C 1093.992188 490.71875 1093.03125 491.679688 1091.113281 491.679688 L 1048.550781 491.679688 C 1045.136719 491.679688 1042.3125 491.976562 1040.074219 492.558594 C 1037.832031 493.148438 1036.046875 494.109375 1034.714844 495.441406 C 1033.378906 496.777344 1032.445312 498.585938 1031.914062 500.878906 C 1031.378906 503.175781 1031.113281 505.976562 1031.113281 509.28125 L 1031.113281 556.800781 C 1031.113281 559.148438 1029.9375 560.320312 1027.59375 560.320312 L 1011.914062 560.320312 C 1009.457031 560.320312 1008.230469 559.148438 1008.230469 556.800781 L 1008.230469 504.960938 C 1008.230469 499.199219 1008.871094 494.265625 1010.152344 490.160156 C 1011.433594 486.054688 1013.539062 482.695312 1016.472656 480.082031 C 1019.40625 477.46875 1023.296875 475.546875 1028.152344 474.320312 C 1033.003906 473.09375 1039.058594 472.480469 1046.3125 472.480469 Z M 1091.113281 472.480469 "/><path d="M 1125.671875 440.320312 C 1128.015625 440.320312 1129.191406 441.496094 1129.191406 443.839844 L 1129.191406 472.480469 L 1189.191406 472.480469 C 1196.335938 472.480469 1202.363281 473.09375 1207.269531 474.320312 C 1212.175781 475.546875 1216.09375 477.46875 1219.03125 480.078125 C 1221.964844 482.695312 1224.070312 486.054688 1225.351562 490.160156 C 1226.628906 494.265625 1227.269531 499.199219 1227.269531 504.960938 L 1227.269531 528 C 1227.269531 533.761719 1226.628906 538.695312 1225.351562 542.800781 C 1224.070312 546.910156 1221.964844 550.265625 1219.03125 552.878906 C 1216.09375 555.496094 1212.175781 557.386719 1207.269531 558.558594 C 1202.363281 559.734375 1196.335938 560.320312 1189.191406 560.320312 L 1144.390625 560.320312 C 1137.136719 560.320312 1131.082031 559.734375 1126.230469 558.558594 C 1121.375 557.386719 1117.484375 555.496094 1114.550781 552.878906 C 1111.617188 550.265625 1109.511719 546.910156 1108.230469 542.800781 C 1106.949219 538.695312 1106.308594 533.761719 1106.308594 528 L 1106.308594 443.839844 C 1106.308594 441.496094 1107.535156 440.320312 1109.992188 440.320312 Z M 1129.191406 491.679688 L 1129.191406 523.519531 C 1129.191406 526.933594 1129.457031 529.761719 1129.992188 532 C 1130.523438 534.242188 1131.457031 536.027344 1132.792969 537.359375 C 1134.121094 538.695312 1135.910156 539.65625 1138.152344 540.242188 C 1140.390625 540.828125 1143.214844 541.121094 1146.628906 541.121094 L 1186.949219 541.121094 C 1190.46875 541.121094 1193.351562 540.828125 1195.589844 540.242188 C 1197.832031 539.65625 1199.617188 538.695312 1200.949219 537.359375 C 1202.28125 536.027344 1203.214844 534.242188 1203.75 532 C 1204.28125 529.761719 1204.550781 526.933594 1204.550781 523.519531 L 1204.550781 509.28125 C 1204.550781 505.976562 1204.28125 503.175781 1203.75 500.878906 C 1203.214844 498.585938 1202.28125 496.777344 1200.949219 495.441406 C 1199.617188 494.105469 1197.832031 493.148438 1195.589844 492.558594 C 1193.351562 491.976562 1190.46875 491.679688 1186.949219 491.679688 Z M 1129.191406 491.679688 "/><path d="M 1265.511719 440 C 1267.855469 440 1269.03125 441.175781 1269.03125 443.519531 L 1269.03125 458.71875 C 1269.03125 461.175781 1267.855469 462.402344 1265.511719 462.402344 L 1249.828125 462.402344 C 1247.375 462.402344 1246.148438 461.175781 1246.148438 458.71875 L 1246.148438 443.519531 C 1246.148438 441.175781 1247.375 440 1249.828125 440 Z M 1265.511719 472.480469 C 1267.855469 472.480469 1269.03125 473.707031 1269.03125 476.160156 L 1269.03125 556.800781 C 1269.03125 559.148438 1267.855469 560.320312 1265.511719 560.320312 L 1249.828125 560.320312 C 1247.480469 560.320312 1246.308594 559.148438 1246.308594 556.800781 L 1246.308594 476.160156 C 1246.308594 473.707031 1247.480469 472.480469 1249.828125 472.480469 Z M 1265.511719 472.480469 "/><path d="M 1390.628906 472.480469 C 1392.546875 472.480469 1393.507812 473.441406 1393.507812 475.359375 L 1393.507812 488.160156 C 1393.507812 490.082031 1392.546875 491.039062 1390.628906 491.039062 L 1318.46875 491.039062 C 1315.160156 491.039062 1312.867188 491.65625 1311.589844 492.878906 C 1310.308594 494.105469 1309.667969 495.894531 1309.667969 498.242188 L 1309.667969 500.640625 C 1309.667969 502.777344 1310.308594 504.457031 1311.589844 505.679688 C 1312.867188 506.910156 1315.160156 507.519531 1318.46875 507.519531 L 1372.386719 507.519531 C 1381.347656 507.519531 1387.746094 509.386719 1391.589844 513.121094 C 1395.429688 516.855469 1397.347656 522.136719 1397.347656 528.960938 L 1397.347656 537.917969 C 1397.347656 541.441406 1396.921875 544.585938 1396.066406 547.359375 C 1395.214844 550.136719 1393.800781 552.480469 1391.828125 554.402344 C 1389.851562 556.320312 1387.269531 557.789062 1384.066406 558.800781 C 1380.867188 559.816406 1376.921875 560.320312 1372.226562 560.320312 L 1290.308594 560.320312 C 1288.386719 560.320312 1287.429688 559.359375 1287.429688 557.441406 L 1287.429688 544.640625 C 1287.429688 542.71875 1288.386719 541.761719 1290.308594 541.761719 L 1366.148438 541.761719 C 1369.453125 541.761719 1371.773438 541.175781 1373.105469 540 C 1374.441406 538.828125 1375.105469 536.855469 1375.105469 534.082031 L 1375.105469 529.761719 C 1375.105469 527.628906 1374.441406 525.976562 1373.105469 524.800781 C 1371.773438 523.628906 1369.453125 523.039062 1366.148438 523.039062 L 1312.386719 523.039062 C 1303.429688 523.039062 1297.027344 521.199219 1293.1875 517.519531 C 1289.347656 513.839844 1287.429688 508.480469 1287.429688 501.441406 L 1287.429688 494.402344 C 1287.429688 491.09375 1287.851562 488.082031 1288.707031 485.359375 C 1289.5625 482.640625 1290.972656 480.320312 1292.945312 478.402344 C 1294.921875 476.480469 1297.507812 475.015625 1300.707031 474 C 1303.90625 472.988281 1307.851562 472.480469 1312.546875 472.480469 Z M 1390.628906 472.480469 "/></svg>`}<div class="text-[10.5px] text-[var(--text-muted)] tracking-wide truncate">Enterprise Operations</div></div>`
+              }
             </button>
             ${isMobile
               ? `<button type="button" data-close-mobile="1" aria-label="Close" class="w-8 h-8 rounded-[10px] border border-[var(--border-glass)] flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--bg-subcard)]"><i data-lucide="x" class="w-4 h-4"></i></button>`
@@ -329,20 +332,17 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
             <div class="relative pt-1.5 border-t border-[var(--border-glass-subtle)]">
               <button type="button" data-toggle-role-menu="1" class="w-full flex items-center gap-2.5 p-2 rounded-[14px] hover:bg-[var(--bg-subcard)] transition-colors ${narrow ? "justify-center p-1.5" : ""}">
                 <span class="relative w-8 h-8 rounded-full bg-[var(--bg-subcard)] border border-[var(--border-glass)] font-semibold text-xs flex items-center justify-center shrink-0">
-                  AM
+                  ${esc((state.profile?.name || "Aarav Mehta").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase())}
                   <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[var(--success)] border-2 border-[var(--bg-elevated)]"></span>
                 </span>
-                ${!narrow ? `<div class="min-w-0 flex-1 text-left"><div class="text-xs font-semibold truncate">Aarav Mehta</div><div class="text-[11px] text-[var(--text-muted)] truncate">${role.name} · Demo</div></div><i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0"></i>` : ""}
+                ${!narrow ? `<div class="min-w-0 flex-1 text-left"><div class="text-xs font-semibold truncate">${esc(state.profile?.name || "Aarav Mehta")}</div><div class="text-[11px] text-[var(--text-muted)] truncate">${esc(state.profile?.title || "Super Admin")}</div></div><i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0"></i>` : ""}
               </button>
               ${state.roleMenuOpen && !isMobile ? `
-                <div class="absolute bottom-full left-0 mb-2 w-56 glass-dropdown p-2 z-50 anim-modal">
-                  <div class="px-2.5 py-1 section-label">Switch Role (Demo)</div>
-                  ${ROLES.map(r => `
-                    <button type="button" data-set-role="${r.id}" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-[10px] text-xs ${r.id === state.roleId ? "bg-[var(--accent-subtle)] text-[var(--accent-text)] font-semibold" : "text-[var(--text-secondary)] hover:bg-[var(--bg-glass-hover)]"}">
-                      <span>${r.name}</span>
-                      ${r.id === state.roleId ? `<i data-lucide="check" class="w-3.5 h-3.5"></i>` : ""}
-                    </button>
-                  `).join("")}
+                <div class="absolute bottom-full left-0 ${narrow ? "w-48" : "right-0"} mb-2 glass-dropdown p-1.5 z-50 anim-modal">
+                  <button type="button" data-sign-out="1" class="w-full text-left px-2.5 py-2 rounded-[10px] text-xs font-medium flex items-center gap-2 text-[var(--danger)] hover:bg-[var(--danger-subtle)] transition-colors">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <span>Sign out</span>
+                  </button>
                 </div>
               ` : ""}
             </div>
@@ -366,12 +366,10 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
       state.roleMenuOpen = !state.roleMenuOpen;
       renderSidebars();
     }));
-    root.querySelectorAll("[data-set-role]").forEach(b => b.addEventListener("click", () => {
-      state.roleId = b.dataset.setRole;
+    root.querySelectorAll("[data-sign-out]").forEach(b => b.addEventListener("click", () => {
       state.roleMenuOpen = false;
-      const r = ROLES.find(x => x.id === state.roleId);
-      showToast(`Switched demo role to ${r.name}`);
-      renderAll(true);
+      renderSidebars();
+      window.dispatchEvent(new CustomEvent("bidorbis:logout"));
     }));
   }
 
@@ -385,8 +383,6 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
     if (window.lucide) lucide.createIcons();
     attachGlidingHover(ds.querySelector("[data-sidebar-nav]"), "[data-go]", { radius: "14px", skipActive: true });
     attachGlidingHover(ms.querySelector("[data-sidebar-nav]"), "[data-go]", { radius: "14px", skipActive: true });
-    const rolePop = ds.querySelector(".glass-dropdown");
-    if (rolePop) attachGlidingHover(rolePop, "[data-set-role]", { radius: "10px" });
     if (typeof attachButteryWheel === "function") {
       attachButteryWheel(ds.querySelector("[data-sidebar-nav]"));
       attachButteryWheel(ms.querySelector("[data-sidebar-nav]"));
@@ -445,15 +441,16 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
   }
 
   function pillBadge(label, tone = "neutral") {
-    const map = {
-      success: "background:var(--success-subtle);color:var(--success);",
-      warning: "background:var(--warning-subtle);color:var(--warning);",
-      danger: "background:var(--danger-subtle);color:var(--danger);",
-      accent: "background:var(--accent-subtle);color:var(--accent-text);",
-      info: "background:var(--info-subtle);color:var(--info);",
-      neutral: "background:var(--bg-subcard);color:var(--text-secondary);"
+    const colorMap = {
+      success: "var(--success)",
+      warning: "var(--warning)",
+      danger: "var(--danger)",
+      accent: "var(--accent-text)",
+      info: "var(--info)",
+      neutral: "var(--text-muted)"
     };
-    return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium tabular-nums whitespace-nowrap" style="${map[tone] || map.neutral}">${esc(label)}</span>`;
+    const col = colorMap[tone] || colorMap.neutral;
+    return `<span class="inline-flex items-center text-[11px] font-medium tabular-nums whitespace-nowrap" style="color:${col}">${esc(label)}</span>`;
   }
 
   // ---------- Custom Ardena Glass Select Dropdown Helper ----------
@@ -505,7 +502,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
           menu.classList.remove("hidden");
           if (chev) chev.classList.add("rotate-180");
           btn.style.borderColor = "var(--accent)";
-          btn.style.boxShadow = "0 0 0 4px rgba(240, 90, 55, 0.20)";
+          btn.style.boxShadow = "0 0 0 4px rgba(32, 32, 167, 0.24)";
         } else {
           closeAll();
         }
@@ -557,7 +554,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="block space-y-1"><span class="text-[var(--text-secondary)] font-medium">Work Email *</span><input required type="email" name="email" placeholder="meera@horizon.in" class="w-full h-9 px-3 rounded-[12px] bg-[var(--bg-subcard)] border border-[var(--border-glass)] text-xs" /></label>
-            <label class="block space-y-1"><span class="text-[var(--text-secondary)] font-medium">Estimated Deal ($) *</span><input required type="number" min="1000" step="500" name="value" value="45000" class="w-full h-9 px-3 rounded-[12px] bg-[var(--bg-subcard)] border border-[var(--border-glass)] text-xs tabular-nums" /></label>
+            <label class="block space-y-1"><span class="text-[var(--text-secondary)] font-medium">Estimated Deal (₹) *</span><input required type="number" min="1000" step="500" name="value" value="45000" class="w-full h-9 px-3 rounded-[12px] bg-[var(--bg-subcard)] border border-[var(--border-glass)] text-xs tabular-nums" /></label>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${renderGlassSelect("source", "Lead Source", [
@@ -600,7 +597,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
           </div>
           <div class="glass-subcard flex items-center justify-between">
             <span class="text-[var(--text-muted)]">Calculated Order Total (incl. 10% tax)</span>
-            <span id="saleLiveTotal" class="text-base font-semibold tabular-nums text-[var(--accent-text)]">$8,778</span>
+            <span id="saleLiveTotal" class="text-base font-semibold tabular-nums text-[var(--accent-text)]">₹8,778</span>
           </div>
           <div class="pt-3 flex items-center justify-end gap-2 border-t border-[var(--border-glass-subtle)]">
             <button type="button" id="cancelFormBtn" class="px-4 py-2 rounded-[12px] border border-[var(--border-glass)] hover:bg-[var(--bg-subcard)] text-xs font-medium">Cancel</button>
@@ -831,7 +828,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
                       ${h.vals.map((v, cIdx) => {
                         const alpha = Math.max(0.16, ((v - 55) / 45) * 0.92).toFixed(2);
                         const active = sel.row === rIdx && sel.col === cIdx;
-                        return `<button type="button" data-hm-r="${rIdx}" data-hm-c="${cIdx}" title="${h.name} · ${v}%" class="h-6 rounded-[6px] transition-transform hover:scale-105 ${active ? "ring-2 ring-[var(--accent)]" : ""}" style="background:rgba(210,153,34,${alpha});"></button>`;
+                        return `<button type="button" data-hm-r="${rIdx}" data-hm-c="${cIdx}" title="${h.name} · ${v}%" class="h-6 rounded-[6px] transition-transform hover:scale-105 ${active ? "ring-2 ring-[var(--accent)]" : ""}" style="background:rgba(255,147,15,${alpha});"></button>`;
                       }).join("")}
                     `).join("")}
                   </div>
@@ -1068,61 +1065,115 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
     `;
   }
 
+  function calDateKey(y, m, d) {
+    return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  }
+
   function renderCalendar() {
     const events = state.calEvents;
-    const year = 2026;
-    const month = 11; // December (0-indexed)
-    const startDay = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const prevMonthDays = new Date(year, month, 0).getDate();
-    const trailingCount = (7 - ((startDay + daysInMonth) % 7)) % 7;
     const now = new Date();
-    const todayDay = now.getFullYear() === year && now.getMonth() === month ? now.getDate() : null;
+    const year = typeof state.calYear === "number" ? state.calYear : now.getFullYear();
+    const month = typeof state.calMonth === "number" ? state.calMonth : now.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const selectedDay = Math.min(Math.max(1, state.calDay || 1), daysInMonth);
+    state.calYear = year;
+    state.calMonth = month;
+    state.calDay = selectedDay;
 
-    const leadingCells = Array.from({ length: startDay }, (_, i) => {
-      const dayNum = prevMonthDays - startDay + i + 1;
-      return `<div aria-hidden="true" class="h-12 rounded-[8px] border border-[var(--border-glass-subtle)] bg-[var(--bg-subcard)]/40 text-xs tabular-nums text-[var(--text-muted)] opacity-40 flex items-center justify-center"><span>${dayNum}</span></div>`;
-    }).join("");
+    const firstWeekday = new Date(year, month, 1).getDay(); // 0=Sun..6=Sat
+    const prevMonthLastDate = new Date(year, month, 0);
+    const prevYear = prevMonthLastDate.getFullYear();
+    const prevMonth = prevMonthLastDate.getMonth();
+    const prevDaysCount = prevMonthLastDate.getDate();
 
-    const monthCells = Array.from({ length: daysInMonth }, (_, i) => i + 1).map(d => {
-      const hasEv = !!events[d];
-      const active = state.calDay === d;
-      const isToday = todayDay === d;
-      return `
-        <button type="button" data-cal-day="${d}" class="h-12 rounded-[8px] border text-xs tabular-nums flex flex-col items-center justify-center gap-0.5 transition-all ${active ? "border-[var(--accent)] bg-[var(--accent)] text-white font-semibold" : hasEv ? "border-[var(--warning)]/40 bg-[var(--warning-subtle)] text-[var(--text-primary)] font-medium" : "border-[var(--border-glass-subtle)] bg-[var(--bg-subcard)] hover:bg-[var(--bg-glass-hover)]"} ${isToday && !active ? "ring-1 ring-[var(--accent)]/60" : ""}">
-          <span>${d}</span>
-          ${hasEv && !active ? `<span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span>` : ""}
-        </button>
-      `;
-    }).join("");
+    const nextMonthFirstDate = new Date(year, month + 1, 1);
+    const nextYear = nextMonthFirstDate.getFullYear();
+    const nextMonth = nextMonthFirstDate.getMonth();
 
-    const trailingCells = Array.from({ length: trailingCount }, (_, i) => {
-      const dayNum = i + 1;
-      return `<div aria-hidden="true" class="h-12 rounded-[8px] border border-[var(--border-glass-subtle)] bg-[var(--bg-subcard)]/40 text-xs tabular-nums text-[var(--text-muted)] opacity-40 flex items-center justify-center"><span>${dayNum}</span></div>`;
-    }).join("");
+    const todayKey = calDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+    const selectedKey = calDateKey(year, month, selectedDay);
+
+    const monthTitle = new Date(year, month, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    const shortMonth = new Date(year, month, 1).toLocaleDateString("en-US", { month: "short" });
+    const selectedFullLabel = new Date(year, month, selectedDay).toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    });
+
+    const cells = [];
+    // Leading days from previous month so day 1 aligns on its actual weekday
+    for (let i = firstWeekday - 1; i >= 0; i--) {
+      const d = prevDaysCount - i;
+      const key = calDateKey(prevYear, prevMonth, d);
+      cells.push({ y: prevYear, m: prevMonth, d, key, outside: true });
+    }
+    // Actual days of current month
+    for (let d = 1; d <= daysInMonth; d++) {
+      const key = calDateKey(year, month, d);
+      cells.push({ y: year, m: month, d, key, outside: false });
+    }
+    // Trailing days from next month to complete the 7-column week row
+    const trailing = (7 - (cells.length % 7)) % 7;
+    for (let d = 1; d <= trailing; d++) {
+      const key = calDateKey(nextYear, nextMonth, d);
+      cells.push({ y: nextYear, m: nextMonth, d, key, outside: true });
+    }
+
+    const activeEvent = events[selectedKey] || "";
 
     return `
       <div class="space-y-4 pb-8 anim-stage">
         <div class="flex flex-wrap items-end justify-between gap-3">
-          <div class="space-y-0.5"><div class="section-label">Workspace</div><h1 class="text-2xl font-semibold tracking-tight">Operations Calendar · Dec 2026</h1></div>
-          ${pillBadge(`Selected: Dec ${state.calDay}`, "accent")}
+          <div class="space-y-0.5"><div class="section-label">Workspace</div><h1 class="text-2xl font-semibold tracking-tight">Operations Calendar · ${esc(monthTitle)}</h1></div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-[var(--bg-card)] border border-[var(--border-glass)]">
+              <button type="button" data-cal-nav="-1" aria-label="Previous month" class="w-7 h-7 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-glass-hover)] hover:text-[var(--text-primary)] transition-colors"><i data-lucide="chevron-left" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-cal-today="1" class="px-2.5 h-7 rounded-full text-[11px] font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-glass-hover)] hover:text-[var(--text-primary)] transition-colors">Today</button>
+              <button type="button" data-cal-nav="1" aria-label="Next month" class="w-7 h-7 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-glass-hover)] hover:text-[var(--text-primary)] transition-colors"><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
+            </div>
+            ${pillBadge(`Selected: ${shortMonth} ${selectedDay}`, "accent")}
+          </div>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-8 glass-surface p-5 space-y-3">
             <div class="grid grid-cols-7 gap-2 text-center section-label">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<span>${d}</span>`).join("")}</div>
             <div class="grid grid-cols-7 gap-2">
-              ${leadingCells}${monthCells}${trailingCells}
+              ${cells.map(c => {
+                const hasEv = !!events[c.key];
+                const active = !c.outside && c.key === selectedKey;
+                const isToday = c.key === todayKey;
+                const cellClass = active
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-white font-semibold shadow-[0_4px_14px_rgba(59,79,228,0.28)]"
+                  : c.outside
+                    ? "border-transparent bg-transparent text-[var(--text-muted)] opacity-45 hover:opacity-80 hover:bg-[var(--bg-subcard)]"
+                    : hasEv
+                      ? "border-[var(--warning)]/40 bg-[var(--warning-subtle)] text-[var(--text-primary)] font-medium hover:border-[var(--warning)]"
+                      : isToday
+                        ? "border-[var(--accent-border)] bg-[var(--accent-subtle)] text-[var(--accent-text)] font-semibold hover:bg-[var(--bg-glass-hover)]"
+                        : "border-[var(--border-glass-subtle)] bg-[var(--bg-subcard)] text-[var(--text-primary)] hover:bg-[var(--bg-glass-hover)]";
+                return `
+                  <button type="button" data-cal-y="${c.y}" data-cal-m="${c.m}" data-cal-day="${c.d}" class="h-12 rounded-[10px] border text-xs tabular-nums flex flex-col items-center justify-center gap-0.5 transition-all ${cellClass}">
+                    <span>${c.d}</span>
+                    ${hasEv && !active ? `<span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span>` : isToday && !active ? `<span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>` : ""}
+                  </button>
+                `;
+              }).join("")}
             </div>
           </div>
           <div class="lg:col-span-4 glass-surface p-5 space-y-4">
-            <div class="section-label">Dec ${state.calDay}, 2026</div>
-            <div class="glass-subcard text-xs space-y-1">
-              <div class="font-semibold">${esc(events[state.calDay] || "No scheduled milestones")}</div>
-              <div class="text-[var(--text-muted)]">${events[state.calDay] ? "Confirmed on workspace schedule" : "Schedule a milestone for this date below."}</div>
+            <div class="section-label">${esc(selectedFullLabel)}</div>
+            <div class="glass-subcard text-xs space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-semibold">${esc(activeEvent || "No scheduled milestones")}</div>
+                ${activeEvent ? `<button type="button" data-cal-remove="${selectedKey}" title="Remove milestone" class="text-[10.5px] text-[var(--text-muted)] hover:text-[var(--danger)] transition-colors shrink-0">Remove</button>` : ""}
+              </div>
+              <div class="text-[var(--text-muted)]">${activeEvent ? "Confirmed on workspace schedule" : "Schedule a milestone for this date below."}</div>
             </div>
             <form id="addCalEventForm" class="space-y-2.5 pt-1">
               <input id="calEventInp" type="text" placeholder="Schedule meeting or milestone..." class="w-full h-9 px-3 rounded-[12px] bg-[var(--bg-subcard)] border border-[var(--border-glass)] text-xs" />
-              <button type="submit" class="w-full h-9 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5">${animPlusIcon(13)}<span>Save to Dec ${state.calDay}</span></button>
+              <button type="submit" class="w-full h-9 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5">${animPlusIcon(13)}<span>Save to ${esc(shortMonth)} ${selectedDay}</span></button>
             </form>
           </div>
         </div>
@@ -1315,7 +1366,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
               <div class="glass-surface kanban-col p-4 flex flex-col gap-3 min-w-0 min-h-[220px]" data-kanban-col="${esc(st)}">
                 <div class="flex items-center justify-between">
                   <span class="section-label">${st}</span>
-                  <span class="text-xs font-semibold tabular-nums">${fmtMoney(cards.reduce((a, d) => a + d.value, 0))}</span>
+                  <span class="text-xs font-semibold tabular-nums" data-kanban-total="${esc(st)}">${fmtMoney(cards.reduce((a, d) => a + d.value, 0))}</span>
                 </div>
                 <div class="space-y-2.5 flex-1" data-kanban-list="${esc(st)}">
                   ${cards.map(c => `
@@ -1508,9 +1559,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
           colCache.forEach(c => c.col.classList.remove("drop-active"));
 
           const finishDrop = () => {
-            if (floatingEl) floatingEl.remove();
-            if (ghostEl) ghostEl.remove();
-
+            const nextStageMap = { Discovery: "Proposal", Proposal: "Negotiation", Negotiation: "Closed Won", "Closed Won": "Discovery" };
             const oldStage = deal.stage;
             const idx = state.deals.findIndex(d => d.id === dealId);
             if (idx >= 0) {
@@ -1524,10 +1573,50 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
                 state.deals.push(moved);
               }
             }
+
+            // Place the real card into its new slot in-place (no stage re-render / page refresh)
+            const targetCol = colCache.find(c => c.stage === targetStage);
+            if (targetCol) {
+              const beforeEl = targetBeforeId ? targetCol.listEl.querySelector(`[data-deal-card="${CSS.escape(targetBeforeId)}"]`) : null;
+              if (beforeEl) targetCol.listEl.insertBefore(cardEl, beforeEl);
+              else targetCol.listEl.appendChild(cardEl);
+            }
+            cardEl.style.display = "";
+            cardEl.dataset.dealStage = targetStage;
+            const advBtn = cardEl.querySelector("[data-move-deal]");
+            if (advBtn) {
+              const ns = nextStageMap[targetStage] || "Discovery";
+              advBtn.dataset.nextStage = ns;
+              advBtn.textContent = `Advance to ${ns} →`;
+            }
+
+            if (floatingEl) floatingEl.remove();
+            if (ghostEl) ghostEl.remove();
+
+            // Sync column totals and empty placeholders in-place
+            colCache.forEach(c => {
+              const stCards = state.deals.filter(d => d.stage === c.stage);
+              const totalEl = c.col.querySelector("[data-kanban-total]");
+              if (totalEl) totalEl.textContent = fmtMoney(stCards.reduce((a, d) => a + d.value, 0));
+              const emptyEl = c.listEl.querySelector(".kanban-empty");
+              if (stCards.length === 0) {
+                if (!emptyEl) {
+                  const div = document.createElement("div");
+                  div.className = "kanban-empty py-8 text-center text-xs text-[var(--text-muted)] border border-dashed border-[var(--border-glass)] rounded-[12px]";
+                  div.textContent = "Drop a deal here";
+                  c.listEl.appendChild(div);
+                } else {
+                  emptyEl.classList.remove("hidden");
+                }
+              } else if (emptyEl) {
+                emptyEl.remove();
+              }
+            });
+
             if (oldStage !== targetStage) {
               showToast(`Moved "${deal.title}" → ${targetStage}`);
+              renderSidebars();
             }
-            renderStage();
           };
 
           // Silky fly-into-slot landing animation before committing state
@@ -1658,55 +1747,75 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
   }
 
   function renderSettings() {
-    const faqs = [
-      { q: "Where is the quick theme toggle?", a: "Located in the top bar right beside the notification bell, switching directly between Dark glass and Light glass with 200ms smooth color transitions." },
-      { q: "Why is scrolling so smooth now?", a: "Heavy backdrop-filter blur is isolated to static chrome (sidebar, top bar, modals, drawers) while scrolling cards use GPU-contained translucent surfaces with zero mask-image repaints." }
-    ];
+    const prof = state.profile || {
+      name: "Aarav Mehta",
+      email: "aarav@bidorbis.io",
+      title: "Super Admin",
+      department: "Executive Operations"
+    };
+    const initials = (prof.name || "AM").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+
     return `
       <div class="space-y-4 pb-8 max-w-4xl anim-stage">
-        <div class="space-y-0.5"><div class="section-label">Admin · Appearance</div><h1 class="text-2xl font-semibold tracking-tight">Appearance & Settings</h1></div>
-        <div class="glass-surface p-5 space-y-4">
-          <div class="text-xs font-semibold">Glass Theme</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            ${[
-              { id: "dark", label: "Dark glass", sub: "Smoked translucent surfaces", bg: "linear-gradient(135deg,#121824,#1f1826)" },
-              { id: "light", label: "Light glass", sub: "Warm frosted surfaces", bg: "linear-gradient(135deg,#f4efe8,#e4e9ef)" }
-            ].map(t => `
-              <button type="button" data-pick-theme="${t.id}" class="text-left p-3 rounded-[var(--radius-sub)] bg-[var(--bg-subcard)] border-2 transition-all space-y-2 ${state.themeMode === t.id ? "border-[var(--accent)]" : "border-[var(--border-glass-subtle)] hover:border-[var(--border-glass)]"}">
-                <div class="h-12 rounded-[10px] border border-[var(--border-glass)]" style="background:${t.bg}"></div>
-                <div><div class="text-xs font-semibold">${t.label}</div><div class="text-[11px] text-[var(--text-muted)]">${t.sub}</div></div>
-              </button>
-            `).join("")}
-          </div>
+        <div class="space-y-0.5">
+          <div class="section-label">Account · Profile</div>
+          <h1 class="text-2xl font-semibold tracking-tight">Profile & Settings</h1>
         </div>
-        <div class="glass-surface p-5 space-y-3">
-          <div class="flex items-center justify-between gap-4 glass-subcard">
-            <div><div class="text-xs font-medium">Narrow sidebar (72px)</div><div class="text-[11px] text-[var(--text-muted)]">Shortcut: [</div></div>
-            <button type="button" id="setNarrowToggle" role="switch" aria-checked="${state.narrow}" class="relative w-11 h-6 rounded-full transition-colors ${state.narrow ? "bg-[var(--accent)]" : "bg-[var(--border-glass)]"}">
-              <span class="block w-5 h-5 rounded-full bg-white shadow transition-transform translate-y-0.5 ${state.narrow ? "translate-x-[22px]" : "translate-x-0.5"}"></span>
-            </button>
-          </div>
-          <div class="flex items-center justify-between gap-4 glass-subcard">
-            <div><div class="text-xs font-medium">Density</div><div class="text-[11px] text-[var(--text-muted)]">Roomy vs Compact</div></div>
-            <div class="inline-flex p-1 rounded-full bg-[var(--bg-card)] border border-[var(--border-glass)] gap-1">
-              ${["roomy", "compact"].map(d => `<button type="button" data-pick-density="${d}" class="px-3 py-1 rounded-full capitalize text-xs font-medium ${state.density === d ? "bg-[var(--accent)] text-white" : "text-[var(--text-muted)]"}">${d}</button>`).join("")}
+
+        <!-- Profile Identity & Editable Details -->
+        <div class="glass-surface p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border-glass-subtle)]">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <span class="relative w-12 h-12 rounded-full border border-[var(--border-glass)] bg-[#C8C8FF] text-[#0E0E44] text-sm font-semibold flex items-center justify-center shrink-0 shadow-sm">
+                ${esc(initials)}
+                <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[var(--success)] border-2 border-[var(--bg-card)]"></span>
+              </span>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold truncate">${esc(prof.name)}</div>
+                <div class="text-xs text-[var(--text-muted)] truncate">${esc(prof.title)} · ${esc(prof.email)}</div>
+              </div>
             </div>
+            ${pillBadge("Active Session", "success")}
           </div>
-          <div class="glass-subcard space-y-2">
-            <div class="flex items-center justify-between text-xs"><span class="font-medium">Target Operating Margin</span><span class="tabular-nums font-semibold text-[var(--accent-text)]">${state.targetMargin}%</span></div>
-            <input id="marginSlider" type="range" min="10" max="50" value="${state.targetMargin}" class="w-full" style="background:linear-gradient(to right, var(--accent) ${(state.targetMargin - 10) * 2.5}%, var(--border-glass) ${(state.targetMargin - 10) * 2.5}%);" />
-          </div>
-        </div>
-        <div class="glass-surface overflow-hidden divide-y divide-[var(--border-glass-subtle)]">
-          ${faqs.map((f, i) => `
-            <div>
-              <button type="button" data-acc="${i}" class="w-full px-5 py-3.5 flex items-center justify-between text-left text-xs font-medium hover:bg-[var(--bg-glass-hover)]">
-                <span>${f.q}</span>
-                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200 ${state.openAcc === i ? "rotate-180 text-[var(--accent)]" : "text-[var(--text-muted)]"}"></i>
+
+          <form id="profileSettingsForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="space-y-1.5">
+                <label for="profNameInp" class="block text-[11px] font-medium text-[var(--text-secondary)]">Full Name</label>
+                <input id="profNameInp" type="text" value="${esc(prof.name)}" class="w-full h-9 px-3 rounded-[12px] bg-[var(--bg-subcard)] border border-[var(--border-glass)] text-xs text-[var(--text-primary)]" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="profEmailInp" class="block text-[11px] font-medium text-[var(--text-secondary)]">Email Address</label>
+                <input id="profEmailInp" type="email" value="${esc(prof.email)}" class="w-full h-9 px-3 rounded-[12px] bg-[var(--bg-subcard)] border border-[var(--border-glass)] text-xs text-[var(--text-primary)]" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="profTitleInp" class="block text-[11px] font-medium text-[var(--text-secondary)]">Role / Title</label>
+                <input id="profTitleInp" type="text" value="${esc(prof.title)}" class="w-full h-9 px-3 rounded-[12px] bg-[var(--bg-subcard)] border border-[var(--border-glass)] text-xs text-[var(--text-primary)]" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="profDeptInp" class="block text-[11px] font-medium text-[var(--text-secondary)]">Department</label>
+                <input id="profDeptInp" type="text" value="${esc(prof.department)}" class="w-full h-9 px-3 rounded-[12px] bg-[var(--bg-subcard)] border border-[var(--border-glass)] text-xs text-[var(--text-primary)]" />
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button type="submit" class="h-9 px-4 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-[0_4px_14px_rgba(59,79,228,0.28)]">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                <span>Save Profile</span>
               </button>
-              <div class="acc-body ${state.openAcc === i ? "open" : ""}"><div class="acc-inner"><p class="px-5 pb-4 text-xs text-[var(--text-muted)] leading-relaxed">${f.a}</p></div></div>
             </div>
-          `).join("")}
+          </form>
+        </div>
+
+        <!-- Account Session & Sign Out -->
+        <div class="glass-surface p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-0.5">
+            <div class="text-xs font-semibold">Sign out of BidOrbis</div>
+            <div class="text-[11px] text-[var(--text-muted)]">End your current session as ${esc(prof.email)} and return to the login screen.</div>
+          </div>
+          <button type="button" data-page-sign-out="1" class="h-9 px-4 rounded-full bg-[var(--danger)] hover:opacity-90 text-white text-xs font-semibold inline-flex items-center gap-2 transition-opacity">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Sign out</span>
+          </button>
         </div>
       </div>
     `;
@@ -1716,17 +1825,21 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
   function mountDashboardCharts() {
     if (!window.Chart) return;
     const styles = getComputedStyle(document.documentElement);
-    const accent = styles.getPropertyValue("--accent").trim() || "#F05A37";
+    const accent = styles.getPropertyValue("--accent").trim() || "#2020A7";
+    const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+    const chartPrimary = isDark ? "#5C6EFF" : "#2020A7";
     const success = styles.getPropertyValue("--success").trim() || "#2EA043";
-    const warning = styles.getPropertyValue("--warning").trim() || "#D29922";
-    const info = styles.getPropertyValue("--info").trim() || "#58A6FF";
+    const warning = styles.getPropertyValue("--warning").trim() || "#FF930F";
+    const info = styles.getPropertyValue("--info").trim() || "#C8C8FF";
     const muted = styles.getPropertyValue("--text-muted").trim() || "#8B949E";
     const grid = styles.getPropertyValue("--border-glass-subtle").trim() || "rgba(255,255,255,0.06)";
     const tooltipBg = styles.getPropertyValue("--bg-elevated").trim() || "rgba(22,27,35,0.94)";
     const tooltipText = styles.getPropertyValue("--text-primary").trim() || "#F0F6FC";
 
     const slice = state.range === "30D" ? MONTHLY.slice(-2) : state.range === "90D" ? MONTHLY.slice(-3) : MONTHLY;
-    const anim = { duration: 680, easing: "easeOutQuart" };
+    const anim = loginChartEntrance
+      ? { duration: 1120, easing: "easeOutQuart", delay: (ctx) => (ctx && typeof ctx.dataIndex === "number" ? ctx.dataIndex * 50 : 0) }
+      : { duration: 680, easing: "easeOutQuart" };
     const tip = { backgroundColor: tooltipBg, titleColor: tooltipText, bodyColor: tooltipText, borderColor: "rgba(255,255,255,0.12)", borderWidth: 1, padding: 9, cornerRadius: 12 };
 
     // 1. Area Line Chart (Revenue Trend)
@@ -1734,20 +1847,20 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
     if (c1) {
       const ctx = c1.getContext("2d");
       const grad = ctx.createLinearGradient(0, 0, 0, 176);
-      grad.addColorStop(0, "rgba(240,90,55,0.34)");
-      grad.addColorStop(1, "rgba(240,90,55,0.01)");
+      grad.addColorStop(0, isDark ? "rgba(108,120,255,0.38)" : "rgba(32,32,167,0.30)");
+      grad.addColorStop(1, "rgba(32,32,167,0.01)");
       charts.push(new Chart(c1, {
         type: "line",
         data: {
           labels: slice.map(d => d.month),
-          datasets: [{ label: "Revenue", data: slice.map(d => d.revenue), borderColor: accent, backgroundColor: grad, fill: true, tension: 0.4, borderWidth: 2.5, pointRadius: 3, pointHoverRadius: 5 }]
+          datasets: [{ label: "Revenue", data: slice.map(d => d.revenue), borderColor: chartPrimary, backgroundColor: grad, fill: true, tension: 0.4, borderWidth: 2.5, pointRadius: 3, pointHoverRadius: 5 }]
         },
         options: {
           responsive: true, maintainAspectRatio: false, animation: anim,
           plugins: { legend: { display: false }, tooltip: tip },
           scales: {
             x: { ticks: { color: muted, font: { size: 10 } }, grid: { display: false }, border: { display: false } },
-            y: { ticks: { color: muted, font: { size: 10 }, callback: v => "$" + Math.round(v / 1000) + "k" }, grid: { color: grid }, border: { display: false } }
+            y: { ticks: { color: muted, font: { size: 10 }, callback: v => "₹" + Math.round(v / 1000) + "k" }, grid: { color: grid }, border: { display: false } }
           }
         }
       }));
@@ -1761,7 +1874,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
         data: {
           labels: slice.map(d => d.month),
           datasets: [
-            { label: "Revenue", data: slice.map(d => d.revenue), backgroundColor: accent, borderRadius: 6 },
+            { label: "Revenue", data: slice.map(d => d.revenue), backgroundColor: chartPrimary, borderRadius: 6 },
             { label: "Expenses", data: slice.map(d => d.expenses), backgroundColor: "rgba(139,148,158,0.42)", borderRadius: 6 }
           ]
         },
@@ -1770,7 +1883,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
           plugins: { legend: { display: false }, tooltip: tip },
           scales: {
             x: { ticks: { color: muted, font: { size: 10 } }, grid: { display: false }, border: { display: false } },
-            y: { ticks: { color: muted, font: { size: 10 }, callback: v => "$" + Math.round(v / 1000) + "k" }, grid: { color: grid }, border: { display: false } }
+            y: { ticks: { color: muted, font: { size: 10 }, callback: v => "₹" + Math.round(v / 1000) + "k" }, grid: { color: grid }, border: { display: false } }
           }
         }
       }));
@@ -1783,7 +1896,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
       state.deals.forEach(d => { const k = d.owner.split(" ")[0]; repMap[k] = (repMap[k] || 0) + d.value; });
       const entries = Object.entries(repMap).sort((a, b) => b[1] - a[1]);
       const total = entries.reduce((sum, [, v]) => sum + v, 0) || 1;
-      const palette = [accent, "#FF8A65", success, warning];
+      const palette = [chartPrimary, "#FF930F", "#E9E221", "#C8C8FF"];
       charts.push(new Chart(c3, {
         type: "doughnut",
         data: {
@@ -1833,7 +1946,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
           labels: Object.keys(catMap),
           datasets: [{
             data: Object.values(catMap),
-            backgroundColor: ["rgba(240,90,55,0.72)", "rgba(46,160,67,0.72)", "rgba(210,153,34,0.72)", "rgba(88,166,255,0.72)"],
+            backgroundColor: ["rgba(32,32,167,0.78)", "rgba(255,147,15,0.78)", "rgba(233,226,33,0.78)", "rgba(200,200,255,0.78)"],
             borderWidth: 0
           }]
         },
@@ -1895,7 +2008,7 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
     const navItem = NAV_GROUPS.flatMap(g => g.items.map(i => ({ ...i, group: g.label }))).find(i => i.id === state.route) || { label: "Executive Dashboard", group: "Overview", module: "dashboard" };
 
     document.getElementById("topBreadcrumb").innerHTML = `
-      <span class="font-semibold text-[var(--text-primary)] hidden sm:inline">Good afternoon, Aarav</span>
+      <span class="font-semibold text-[var(--text-primary)] hidden sm:inline">Good afternoon, ${esc((state.profile?.name || "Aarav").split(/\s+/)[0])}</span>
       <span class="text-[var(--text-muted)] opacity-60 hidden sm:inline">/</span>
       <span class="text-[var(--text-secondary)] font-medium truncate">${navItem.label}</span>
     `;
@@ -1969,14 +2082,42 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
       const p = state.products.find(x => x.id === b.dataset.restock);
       if (p) { p.stock += 10; showToast(`Restocked +10 units of ${p.name}`); renderAll(true); }
     }));
-    host.querySelectorAll("[data-cal-day]").forEach(b => b.addEventListener("click", () => { state.calDay = Number(b.dataset.calDay); renderStage(); }));
+    host.querySelectorAll("[data-cal-day]").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.calY !== undefined) state.calYear = Number(b.dataset.calY);
+      if (b.dataset.calM !== undefined) state.calMonth = Number(b.dataset.calM);
+      state.calDay = Number(b.dataset.calDay);
+      renderStage();
+    }));
+    host.querySelectorAll("[data-cal-nav]").forEach(b => b.addEventListener("click", () => {
+      const delta = Number(b.dataset.calNav);
+      const next = new Date(state.calYear, state.calMonth + delta, 1);
+      state.calYear = next.getFullYear();
+      state.calMonth = next.getMonth();
+      const maxDay = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+      state.calDay = Math.min(state.calDay, maxDay);
+      renderStage();
+    }));
+    host.querySelectorAll("[data-cal-today]").forEach(b => b.addEventListener("click", () => {
+      const t = new Date();
+      state.calYear = t.getFullYear();
+      state.calMonth = t.getMonth();
+      state.calDay = t.getDate();
+      renderStage();
+    }));
+    host.querySelectorAll("[data-cal-remove]").forEach(b => b.addEventListener("click", () => {
+      delete state.calEvents[b.dataset.calRemove];
+      showToast("Removed scheduled milestone");
+      renderStage();
+    }));
     const calForm = document.getElementById("addCalEventForm");
     if (calForm) calForm.addEventListener("submit", e => {
       e.preventDefault();
       const inp = document.getElementById("calEventInp");
       if (inp && inp.value.trim()) {
-        state.calEvents[state.calDay] = inp.value.trim();
-        showToast(`Scheduled on Dec ${state.calDay}`);
+        const key = calDateKey(state.calYear, state.calMonth, state.calDay);
+        const label = new Date(state.calYear, state.calMonth, state.calDay).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        state.calEvents[key] = inp.value.trim();
+        showToast(`Scheduled on ${label}`);
         renderStage();
       }
     });
@@ -2011,17 +2152,31 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
         renderAll(true);
       }
     });
-    host.querySelectorAll("[data-pick-theme]").forEach(b => b.addEventListener("click", () => { state.themeMode = b.dataset.pickTheme; applyThemeAndAttrs(); renderAll(true); }));
-    host.querySelectorAll("[data-pick-density]").forEach(b => b.addEventListener("click", () => { state.density = b.dataset.pickDensity; applyThemeAndAttrs(); renderStage(); }));
-    const nt = document.getElementById("setNarrowToggle");
-    if (nt) nt.addEventListener("click", () => { state.narrow = !state.narrow; applyThemeAndAttrs(); renderAll(true); });
-    const ms = document.getElementById("marginSlider");
-    if (ms) ms.addEventListener("input", e => { state.targetMargin = Number(e.target.value); renderStage(); });
-    host.querySelectorAll("[data-acc]").forEach(b => b.addEventListener("click", () => {
-      const idx = Number(b.dataset.acc);
-      state.openAcc = state.openAcc === idx ? -1 : idx;
-      renderStage();
+    host.querySelectorAll("[data-page-sign-out]").forEach(b => b.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("bidorbis:logout"));
     }));
+    const profForm = document.getElementById("profileSettingsForm");
+    if (profForm) profForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const nameVal = (document.getElementById("profNameInp")?.value || "").trim();
+      const emailVal = (document.getElementById("profEmailInp")?.value || "").trim();
+      const titleVal = (document.getElementById("profTitleInp")?.value || "").trim();
+      const deptVal = (document.getElementById("profDeptInp")?.value || "").trim();
+      if (!nameVal || !emailVal) {
+        showToast("Name and email are required", "danger");
+        return;
+      }
+      state.profile = {
+        name: nameVal,
+        email: emailVal,
+        title: titleVal || "Super Admin",
+        department: deptVal || "Executive Operations"
+      };
+      const topAv = document.getElementById("topAvatarBtn");
+      if (topAv) topAv.textContent = nameVal.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+      showToast("Profile updated");
+      renderAll(true);
+    });
 
     // Position & elastically stretch horizontal segmented pill indicators
     window._segPrev = window._segPrev || {};
@@ -2319,6 +2474,164 @@ export function mountFormaErpEngine({ MONTHLY, NAV_GROUPS, ROLES, createInitialS
 
   window.addEventListener("resize", () => {
     animateSidebarPill(document.getElementById("desktopSidebar"), state.route, false);
+  }, { signal });
+
+  function runDashboardEntranceCascade() {
+    // 1. Sidebar inner items cascade smoothly from left
+    const sidebar = document.getElementById("desktopSidebar");
+    if (sidebar) {
+      sidebar.classList.remove("sidebar-reveal-active");
+      void sidebar.offsetWidth;
+      const sideItems = Array.from(sidebar.querySelectorAll(".section-label, [data-go], [data-toggle-role-menu]"));
+      sideItems.forEach((el, idx) => {
+        el.classList.add("sidebar-cascade-item");
+        el.style.setProperty("--side-delay", `${55 + idx * 24}ms`);
+      });
+      sidebar.classList.add("sidebar-reveal-active");
+    }
+
+    // 2. TopBar breadcrumb & pills cascade smoothly down
+    const header = document.querySelector(".app-shell-main > header");
+    if (header) {
+      header.classList.remove("topbar-reveal-active");
+      void header.offsetWidth;
+      const topItems = Array.from(header.querySelectorAll("#topBreadcrumb, #openCmdBtn, #topDatePill, #topThemeBtn, #notifBtn, #newBtn, #topAvatarBtn"));
+      topItems.forEach((el, idx) => {
+        el.classList.add("topbar-cascade-item");
+        el.style.setProperty("--top-delay", `${75 + idx * 36}ms`);
+      });
+      header.classList.add("topbar-reveal-active");
+    }
+
+    // 3. Dashboard header, KPI cards, graph cards & all subcards cascade smoothly
+    const host = document.getElementById("stageContent");
+    if (!host) return;
+    host.classList.remove("dash-reveal-active");
+    void host.offsetWidth;
+
+    const stageRoot = host.firstElementChild;
+    if (stageRoot) {
+      const headerRow = stageRoot.firstElementChild;
+      if (headerRow) {
+        headerRow.classList.add("dash-cascade-item");
+        headerRow.style.setProperty("--cascade-delay", "70ms");
+      }
+    }
+
+    const kpiCards = Array.from(host.querySelectorAll("[data-go-card]"));
+    kpiCards.forEach((card, idx) => {
+      card.classList.add("dash-cascade-item");
+      card.style.setProperty("--cascade-delay", `${120 + idx * 48}ms`);
+    });
+
+    const panels = Array.from(host.querySelectorAll(".glass-surface:not([data-go-card])"));
+    panels.forEach((panel, idx) => {
+      panel.classList.add("dash-cascade-item");
+      panel.style.setProperty("--cascade-delay", `${280 + idx * 80}ms`);
+    });
+
+    const subcards = Array.from(host.querySelectorAll(".glass-subcard"));
+    subcards.forEach((sc, idx) => {
+      sc.classList.add("dash-cascade-item");
+      sc.style.setProperty("--cascade-delay", `${420 + Math.min(idx, 10) * 42}ms`);
+    });
+
+    host.classList.add("dash-reveal-active");
+
+    // 4. Smooth increasing number animation on every KPI card (0 -> target)
+    kpiCards.forEach((card, idx) => {
+      const numEl = card.querySelector(".tabular-nums");
+      if (!numEl) return;
+      const rawText = numEl.textContent.trim();
+      const match = rawText.match(/^(-?₹?)(-?[\d,]+)(%?)$/);
+      if (!match) return;
+      const prefix = match[1];
+      const isNeg = prefix.startsWith("-") || match[2].startsWith("-");
+      const isInr = prefix.includes("₹");
+      const target = (isNeg ? -1 : 1) * Math.abs(Number(match[2].replace(/,/g, "")));
+      const suffix = match[3];
+      if (!Number.isFinite(target) || target === 0) return;
+
+      const startVal = 0;
+      const startDelay = 140 + idx * 48;
+      const duration = 1050;
+
+      numEl.textContent = isInr ? `₹0${suffix}` : `0${suffix}`;
+      setTimeout(() => {
+        const t0 = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - p, 4);
+          const cur = Math.round(startVal + (target - startVal) * eased);
+          numEl.textContent = isInr
+            ? `${cur < 0 ? "-₹" : "₹"}${Math.abs(cur).toLocaleString("en-IN")}${suffix}`
+            : `${cur.toLocaleString("en-IN")}${suffix}`;
+          if (p < 1) requestAnimationFrame(step);
+          else numEl.textContent = rawText;
+        };
+        requestAnimationFrame(step);
+      }, startDelay);
+    });
+
+    // Clean up temporary reveal classes after full choreography completes
+    setTimeout(() => {
+      if (sidebar) {
+        sidebar.classList.remove("sidebar-reveal-active");
+        sidebar.querySelectorAll(".sidebar-cascade-item").forEach((el) => {
+          el.classList.remove("sidebar-cascade-item");
+          el.style.removeProperty("--side-delay");
+        });
+      }
+      if (header) {
+        header.classList.remove("topbar-reveal-active");
+        header.querySelectorAll(".topbar-cascade-item").forEach((el) => {
+          el.classList.remove("topbar-cascade-item");
+          el.style.removeProperty("--top-delay");
+        });
+      }
+      host.classList.remove("dash-reveal-active");
+      host.querySelectorAll(".dash-cascade-item").forEach((el) => {
+        el.classList.remove("dash-cascade-item");
+        el.style.removeProperty("--cascade-delay");
+      });
+    }, 1850);
+  }
+
+  window.addEventListener("bidorbis:theme-change", (e) => {
+    const next = e && e.detail && e.detail.theme === "dark" ? "dark" : "light";
+    if (state.themeMode !== next) {
+      state.themeMode = next;
+      applyThemeAndAttrs();
+      if (state.route === "dashboard") {
+        clearCharts();
+        mountDashboardCharts();
+      }
+    }
+  }, { signal });
+
+  window.addEventListener("bidorbis:login-complete", () => {
+    const domTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    state.themeMode = domTheme;
+    applyThemeAndAttrs();
+
+    const host = document.getElementById("stageContent");
+    if (host) host.classList.add("dash-preparing");
+
+    setTimeout(() => {
+      animateSidebarPill(document.getElementById("desktopSidebar"), state.route, false);
+      renderStage();
+      clearCharts();
+      runDashboardEntranceCascade();
+      if (host) host.classList.remove("dash-preparing");
+      // Mount charts right as the graph cards glide into view so every bar/curve/arc draws smoothly
+      setTimeout(() => {
+        if (state.route === "dashboard") {
+          loginChartEntrance = true;
+          mountDashboardCharts();
+          loginChartEntrance = false;
+        }
+      }, 240);
+    }, 80);
   }, { signal });
 
   attachGlidingHover(document.getElementById("newPopover"), "button", { radius: "10px" });

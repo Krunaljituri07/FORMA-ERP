@@ -1,6 +1,6 @@
-# Forma ERP — Ardena Glass Design System (React + TypeScript + Vite)
+# BidOrbis — Enterprise Operations (React + TypeScript + Vite)
 
-Faithful 1:1 React conversion of `forma_erp_ardena_glass_design_system.html` preserving the layout, glassmorphism design tokens, dark/light canvas themes, interactive modules, Chart.js visualizations, Lucide icons, and micro-interactions.
+Faithful 1:1 React conversion of `forma_erp_ardena_glass_design_system.html` preserving the exact layout, glassmorphism design tokens, dark/light backdrop images, interactive modules, Chart.js visualizations, Lucide icons, and micro-interactions.
 
 ## Project Structure
 
@@ -9,6 +9,7 @@ Faithful 1:1 React conversion of `forma_erp_ardena_glass_design_system.html` pre
 - `src/components/*.tsx` & `src/App.tsx` — React 18 + TypeScript UI shell components
 - `src/types/erp.ts` & `src/data/initialData.ts` — Strongly typed ERP domain models and seed dataset
 - `src/engine/formaEngine.js` — Modular JavaScript interactive engine (views, charts, Kanban drag-and-drop, gliding hover pills, command palette, modals, drawers)
+- `src/assets/` — Extracted dark and light architectural room backdrops
 
 ## Run Locally
 
